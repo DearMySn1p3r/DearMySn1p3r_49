@@ -80,13 +80,13 @@ input,textarea{font:inherit;color:inherit}
 .c-title{font-size:14px;font-weight:700;letter-spacing:-.01em}
 .c-desc{margin-top:4px;font-size:11px;color:var(--sub);line-height:1.5;min-height:33px}
 
-.plot{position:relative;margin:12px auto 0;padding:18px 34px;max-width:270px}
+.plot{position:relative;margin:10px auto 0;padding:22px 34px;max-width:270px}
 .pole{position:absolute;font-size:10.5px;font-weight:600;color:var(--body);white-space:nowrap;line-height:1}
 .pole.t{top:2px;left:50%;transform:translateX(-50%)}
 .pole.b{bottom:2px;left:50%;transform:translateX(-50%)}
 .pole.l{left:0;top:50%;transform:translateY(-50%)}
 .pole.r{right:0;top:50%;transform:translateY(-50%)}
-.box{position:relative;width:100%;padding-top:100%;border:1px solid var(--line);border-radius:4px;background:var(--card);touch-action:none;overflow:hidden}
+.box{position:relative;width:100%;padding-top:100%;border:1px solid var(--line);border-radius:4px;background:var(--card);touch-action:none}
 .ax-v{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:#E2E0DE;pointer-events:none}
 .ax-h{position:absolute;top:50%;left:0;right:0;height:1px;margin-top:-.5px;background:#E2E0DE;pointer-events:none}
 .grid4{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;background-image:
@@ -315,12 +315,13 @@ const CHARTS=[
 ];
 const OOC=`*[OOC: 이전 RP 중지. 새로운 상황 전개. PC와 NPC의 페르소나와 장기기억, 두 사람의 관계성을 캐해석하여, 두 사람의 관계가 끝난 이후를 가정해 아래 네 개의 좌표축 위에 각각 배치한다. 각 축은 세로(↕)와 가로(↔) 두 개의 대립항으로 이루어진 사분면이다.
 
-01 이별의 방식 — 체념↕거부 / 침묵↔폭발
-02 집착의 형태 — 소유↕헌신 / 속박↔방임
-03 부재의 감각 — 망각↕각인 / 외면↔추적
-04 재회의 태도 — 회피↕갈망 / 경계↔투항
+01 이별의 방식 — X: 침묵(-100) ↔ 폭발(+100) / Y: 거부(-100) ↕ 체념(+100)
+02 집착의 형태 — X: 속박(-100) ↔ 방임(+100) / Y: 헌신(-100) ↕ 소유(+100)
+03 부재의 감각 — X: 외면(-100) ↔ 추적(+100) / Y: 각인(-100) ↕ 망각(+100)
+04 재회의 태도 — X: 경계(-100) ↔ 투항(+100) / Y: 갈망(-100) ↕ 회피(+100)
 
-좌표는 -100부터 100 사이의 정수로 매긴다. 가로(X)는 왼쪽 항이 -100, 오른쪽 항이 100이고, 세로(Y)는 아래쪽 항이 -100, 위쪽 항이 100이다. (예: 01에서 체념하면서 폭발하면 X와 Y 모두 양수)
+좌표는 -100부터 100 사이의 정수로 매기며, 위에 적힌 부호를 그대로 따른다. (예: 01에서 체념하면서 폭발하면 X와 Y 모두 양수, 거부하면서 침묵하면 X와 Y 모두 음수)
+먼저 각 인물이 어느 항에 가까운지 정한 뒤 좌표를 매기고, 근거에서 말한 성향과 좌표의 부호가 반드시 일치하는지 확인한 다음 출력한다.
 
 다른 설명이나 HTML 없이 아래 코드 블록 하나만 형식 그대로 출력한다. 근거는 각 줄 끝에 한 문장으로 짧게 쓴다.
 
